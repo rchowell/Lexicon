@@ -3,20 +3,15 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "@expo/ui": "~58.0.30",
-    "expo": "~58.1.0",
+    "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
-    "expo-device": "~58.0.5",
-    "expo-font": "~58.0.12",
-    "expo-glass-effect": "~58.0.6",
-    "expo-image": "~58.0.19",
+    "expo-dev-client": "~58.0.22",
     "expo-linking": "~58.0.17",
-    "expo-router": "~58.0.33",
+    "expo-router": "~58.0.34",
     "expo-splash-screen": "~58.0.15",
-    "expo-status-bar": "~58.0.5",
-    "expo-symbols": "~58.0.5",
+    "expo-sqlite": "~58.0.18",
     "expo-system-ui": "~58.0.7",
-    "expo-web-browser": "~58.1.0",
+    "expo-updates": "~58.0.23",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -28,16 +23,51 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
+    "prettier": "^3.10.1",
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start",
-    "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
-    "lint": "expo lint"
+    "start": "APP_VARIANT=development expo start",
+    "ios": "APP_VARIANT=development expo run:ios",
+    "android": "APP_VARIANT=development expo run:android",
+    "web": "APP_VARIANT=development expo start --web",
+    "lint": "expo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "expo customize tsconfig.json && tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "doctor": "pnpm dlx expo-doctor@latest",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
+    "eas": "pnpm dlx eas-cli@latest",
+    "update:preview": "APP_VARIANT=preview pnpm dlx eas-cli@latest update --channel preview --environment preview",
+    "update:production": "APP_VARIANT=production pnpm dlx eas-cli@latest update --channel production --environment production",
+    "build:dictionary": "node ./scripts/build-dictionary.js"
   },
-  "private": true
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": "^24.3.0"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "transformIgnorePatterns": [
+      "node_modules/(?!(.pnpm|(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|standard-navigation))"
+    ],
+    "moduleNameMapper": {
+      "\\.css$": "<rootDir>/__mocks__/style-mock.js"
+    },
+    "modulePathIgnorePatterns": [
+      "<rootDir>/.claude/"
+    ]
+  }
 }

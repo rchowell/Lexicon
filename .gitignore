@@ -41,3 +41,16 @@ example
 # generated native folders
 /ios
 /android
+
+# credentials
+credentials.json
+*service-account*.json
+
+# tests
+coverage/
+
+# Claude Code worktrees
+/.claude/worktrees/
+
+# dictionary source: third-party data, kept locally only
+/data/words.tsv

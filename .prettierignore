@@ -1,0 +1,11 @@
+node_modules
+.expo
+dist
+ios
+android
+example
+pnpm-lock.yaml
+expo-env.d.ts
+assets
+AGENTS.md
+.claude/worktrees
